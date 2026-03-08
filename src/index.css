@@ -1,0 +1,120 @@
+:root {
+  --bg: #0b0c10;
+  --surface: #111318;
+  --surface-2: #151824;
+  --text: #e8eaf0;
+  --muted: rgba(232, 234, 240, 0.7);
+  --border: rgba(255, 255, 255, 0.08);
+
+  --brand: #7c5cff;
+
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --container: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  background: radial-gradient(1200px 800px at 20% 0%, rgba(124, 92, 255, 0.18), transparent 60%),
+    radial-gradient(900px 700px at 90% 20%, rgba(124, 92, 255, 0.12), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* UI primitives */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(232, 234, 240, 0.45);
+}
+
+.button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.buttonPrimary {
+  border-color: rgba(124, 92, 255, 0.55);
+  background: rgba(124, 92, 255, 0.25);
+}
+
+.buttonPrimary:hover {
+  background: rgba(124, 92, 255, 0.33);
+}
+
+/* Responsive helpers */
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .homeHighlights {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 980px) {
+  /* Navbar stacks nicely */
+  header nav {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer columns stack */
+  footer .container > div > div:first-child {
+    grid-template-columns: 1fr !important;
+  }
+}
